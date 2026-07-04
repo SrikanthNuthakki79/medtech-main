@@ -1,5 +1,3 @@
-export const WORKSPACE_STORAGE_KEY = "mql-workspace-v2";
-
 // Order here is the order shown in the "Customize Sidebar" picker (enabled first, then hidden).
 // The sidebar itself renders enabled items in NAV_ITEMS order, not this order.
 export const WORKSPACE_ITEMS = [

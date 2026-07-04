@@ -1,37 +1,15 @@
 import { createContext, useContext, useState, useCallback, useMemo } from "react";
-import { DEFAULT_ENABLED_PATHS, WORKSPACE_STORAGE_KEY } from "@/nav/workspaceConfig";
-
-function loadEnabled() {
-  try {
-    const raw = localStorage.getItem(WORKSPACE_STORAGE_KEY);
-    const parsed = raw ? JSON.parse(raw) : null;
-    return Array.isArray(parsed) ? parsed : DEFAULT_ENABLED_PATHS;
-  } catch {
-    return DEFAULT_ENABLED_PATHS;
-  }
-}
+import { DEFAULT_ENABLED_PATHS } from "@/nav/workspaceConfig";
 
 const WorkspaceContext = createContext(null);
 
 export function WorkspaceProvider({ children }) {
-  const [enabled, setEnabled] = useState(loadEnabled);
+  const [enabled, setEnabled] = useState(DEFAULT_ENABLED_PATHS);
   const [pickerOpen, setPickerOpen] = useState(false);
 
-  const persist = useCallback((next) => {
-    setEnabled(next);
-    try {
-      localStorage.setItem(WORKSPACE_STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // localStorage unavailable — state still updates for this session
-    }
+  const toggle = useCallback((path) => {
+    setEnabled((prev) => (prev.includes(path) ? prev.filter((p) => p !== path) : [...prev, path]));
   }, []);
-
-  const toggle = useCallback(
-    (path) => {
-      persist(enabled.includes(path) ? enabled.filter((p) => p !== path) : [...enabled, path]);
-    },
-    [enabled, persist]
-  );
 
   const isEnabled = useCallback((path) => enabled.includes(path), [enabled]);
   const openPicker = useCallback(() => setPickerOpen(true), []);
