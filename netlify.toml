@@ -1,0 +1,14 @@
+[build]
+  base = "frontend"
+  command = "yarn build"
+  publish = "build"
+
+# The frontend currently has no backend integration (see memory/PRD.md —
+# it runs entirely on mocked data). If/when it's wired to a real API,
+# set REACT_APP_BACKEND_URL in Netlify's UI: Site settings > Environment
+# variables. Do not hardcode it here.
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
